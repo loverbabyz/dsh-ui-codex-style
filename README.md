@@ -5,10 +5,10 @@
 ```
 ┌────┬──────────────┐
 │ ◆  │ DSH       ◧  │  ← 顶部：品牌 / 折叠按钮
-│ ＋ │              │
-│ ▦  │  工作区列表   │  ← sidebar.workspaces
-│ ⊞  │  （宿主原生）  │
-│ ⋯  │              │
+│ ▦  │ ＋ 新建会话   │  ← 整行文字按钮，图标与品牌对齐
+│ ⊞  │  工作区列表   │  ← sidebar.workspaces
+│ ⋯  │  （宿主原生）  │
+│    │              │
 │    │              │
 │ ⚙  │              │
 │ 👤 │              │
@@ -16,8 +16,8 @@
  rail    column
 ```
 
-- **rail**：新建会话、面板图标（插件、插件市场、以及其他注册到 `sidebar.panellist` 的面板）、「更多」菜单、底部操作（Cordis 面板）、设置/头像。全部只显示图标，悬停显示文字提示。
-- **column**：宿主原生的工作区浏览器（`sidebar.workspaces`），滚动行为与官方侧栏一致。
+- **rail**：面板图标（插件、插件市场、以及其他注册到 `sidebar.panellist` 的面板）、「更多」菜单、底部操作（Cordis 面板）、设置/头像。全部只显示图标，悬停显示文字提示。
+- **column**：品牌行下方是带文字的「新建会话」整行按钮（图标与品牌对齐，上边距 2px、下边距 8px），其下是宿主原生的工作区浏览器（`sidebar.workspaces`），滚动行为与官方侧栏一致。Linux/Web 折叠成 `railOnly` 时「新建会话」退回图标栏顶部的图标按钮。
 
 UI 参考了 [xinxing1708/DSH-Codex-Style](https://github.com/xinxing1708/DSH-Codex-Style) 的 rail 尺寸与配色思路（52px rail、36px 图标按钮、`interactive-bg-hover` 高亮），按 DSH NEXT 的 slot 规范重新实现，不依赖 DOM 搬运。
 

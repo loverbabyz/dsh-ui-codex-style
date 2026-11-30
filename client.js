@@ -1,10 +1,10 @@
 /**
  * Client half of dsh-ui-codex-style.
  * Replaces the stock sidebar with a Codex-style layout: a 52px icon-only rail for global
- * entries (New Session, panels, More, footer actions, settings/avatar) plus a workspace
- * column that hosts the `sidebar.workspaces` browser. The host `ui-sidebar` plugin is
- * disabled by the bundle patch, so this module re-declares the same slot tree; every
- * other plugin keeps registering into the same child keys.
+ * entries (panels, More, footer actions, settings/avatar) plus a workspace column that
+ * opens with a labeled New Session row and hosts the `sidebar.workspaces` browser. The
+ * host `ui-sidebar` plugin is disabled by the bundle patch, so this module re-declares
+ * the same slot tree; every other plugin keeps registering into the same child keys.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-ui-codex-style',
@@ -250,7 +250,7 @@ html[data-platform='darwin'] .ducs-collapsed .ducs-rail,html[data-windows-titleb
 .ducs-railSpacer{flex:1}
 .ducs-railItem{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--dsw-radius-md);background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;cursor:pointer}
 .ducs-railItem svg,.ducs-iconBtn svg{display:block}
-.ducs-railItem,.ducs-iconBtn,.ducs-brand,.ducs-fixedNew,.ducs-fixedToggle,.ducs-menu{-webkit-app-region:no-drag}
+.ducs-railItem,.ducs-iconBtn,.ducs-brand,.ducs-fixedNew,.ducs-fixedToggle,.ducs-menu,.ducs-newBtn{-webkit-app-region:no-drag}
 .ducs-railItem.ducs-active{background-color:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
 @media (hover:hover){.ducs-railItem:hover{background-color:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}}
 .ducs-railItem:focus-visible,.ducs-iconBtn:focus-visible,.ducs-brand:focus-visible,.ducs-fixedNew:focus-visible{outline:var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color,var(--dsw-alias-brand-primary));outline-offset:-2px}
@@ -273,6 +273,12 @@ html[data-platform='darwin'] .ducs-brand{cursor:default}
 .ducs-headToggle{flex:none;display:inline-flex}
 .ducs-iconBtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer}
 @media (hover:hover){.ducs-iconBtn:hover{background-color:var(--dsw-alias-interactive-bg-hover)}}
+.ducs-newRow{flex:none;padding:2px 0 8px}
+.ducs-newBtn{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 8px;border:0;border-radius:var(--dsw-radius-md);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;text-align:left;cursor:pointer}
+.ducs-newBtn svg{display:block;flex:none;color:var(--dsw-alias-label-secondary)}
+.ducs-newLabel{min-width:0;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (hover:hover){.ducs-newBtn:hover{background-color:var(--dsw-alias-interactive-bg-hover)}}
+.ducs-newBtn:focus-visible{outline:var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color,var(--dsw-alias-brand-primary));outline-offset:-2px}
 .ducs-leading{display:flex;align-items:center;gap:8px}
 .ducs-scrollRegion{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .ducs-scrollArea{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto}
@@ -483,16 +489,23 @@ html[data-windows-titlebar]:has([data-sidebar-collapsed='true']){--dsh-windows-m
       const brandMark = (size) => renderSlot('sidebar.brand.mark', { size }, { fallback: h(FishLogo, { size }) });
       const brandName = renderSlot('sidebar.brand.name', {}, { fallback: 'DSH' });
 
-      const newSessionButton = h('button', {
-        type: 'button',
-        className: 'ducs-railItem',
-        'aria-label': t('session.new.label'),
-        'aria-keyshortcuts': newShortcut?.aria,
-        ...tipAttrs(t('session.new.label')),
-        onClick: openNewSession,
-      }, h(Icon, { glyph: 'new-chat-outline', size: 18 }));
-      const sessionAction = canStartSession
-        ? renderSlot('sidebar.session.action', { wide: false }, { children: newSessionButton })
+      const railSessionAction = railOnly && canStartSession
+        ? renderSlot('sidebar.session.action', { wide: false }, { children: h('button', {
+          type: 'button',
+          className: 'ducs-railItem',
+          'aria-label': t('session.new.label'),
+          'aria-keyshortcuts': newShortcut?.aria,
+          ...tipAttrs(t('session.new.label')),
+          onClick: openNewSession,
+        }, h(Icon, { glyph: 'new-chat-outline', size: 18 })) })
+        : null;
+      const columnSessionAction = canStartSession
+        ? renderSlot('sidebar.session.action', { wide: true }, { children: h('button', {
+          type: 'button',
+          className: 'ducs-newBtn',
+          'aria-keyshortcuts': newShortcut?.aria,
+          onClick: openNewSession,
+        }, h(Icon, { glyph: 'new-chat-outline', size: 18 }), h('span', { className: 'ducs-newLabel' }, t('session.new.label'))) })
         : null;
 
       const toggleButton = (key, className) => h('button', {
@@ -515,7 +528,7 @@ html[data-windows-titlebar]:has([data-sidebar-collapsed='true']){--dsh-windows-m
 
       const rail = h('aside', { key: 'rail', className: cx('ducs-rail', railOnly && 'ducs-railOnly'), 'aria-label': t('navigation.label') },
         railOnly && toggleButton('rail-toggle', 'ducs-railItem ducs-toggleRail'),
-        sessionAction,
+        railSessionAction,
         shownPanels.map(({ id, label }) => h(RailPanel, {
           key: id, id, label, active: id === activePanelId, selectPanel, trackEntryClick, renderFactorySlot, tipAttrs,
         })),
@@ -553,7 +566,8 @@ html[data-windows-titlebar]:has([data-sidebar-collapsed='true']){--dsh-windows-m
           h('div', { className: 'ducs-region' }, renderSlot('sidebar.workspaces', { wide: true, expandSidebar: () => { if (collapsed) toggleSidebar(); } }, { hookContext: sectionHookContext }))),
         h('span', { className: 'ducs-scrollFade', 'aria-hidden': 'true' }));
 
-      const column = wide ? h('section', { key: 'col', className: 'ducs-col' }, header, body) : null;
+      const column = wide ? h('section', { key: 'col', className: 'ducs-col' }, header,
+        columnSessionAction && h('div', { key: 'new', className: 'ducs-newRow' }, columnSessionAction), body) : null;
 
       const fixedControls = windowsTitlebar
         ? [
