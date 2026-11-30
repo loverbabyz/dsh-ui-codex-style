@@ -274,10 +274,10 @@ html[data-platform='darwin'] .ducs-brand{cursor:default}
 .ducs-iconBtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer}
 @media (hover:hover){.ducs-iconBtn:hover{background-color:var(--dsw-alias-interactive-bg-hover)}}
 .ducs-newRow{flex:none;padding:2px 0 8px}
-.ducs-newBtn{display:flex;align-items:center;gap:8px;width:100%;height:32px;padding:0 8px;border:0;border-radius:var(--dsw-radius-md);background:transparent;color:var(--dsw-alias-label-primary);font:inherit;text-align:left;cursor:pointer}
+.ducs-newBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:32px;padding:0 8px;border:0;border-radius:var(--dsw-radius-md);background-color:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary);font:inherit;text-align:center;cursor:pointer}
 .ducs-newBtn svg{display:block;flex:none;color:var(--dsw-alias-label-secondary)}
 .ducs-newLabel{min-width:0;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media (hover:hover){.ducs-newBtn:hover{background-color:var(--dsw-alias-interactive-bg-hover)}}
+@media (hover:hover){.ducs-newBtn:hover{background-color:color-mix(in srgb,var(--dsw-alias-interactive-bg-hover) 84%,var(--dsw-alias-label-primary))}}
 .ducs-newBtn:focus-visible{outline:var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color,var(--dsw-alias-brand-primary));outline-offset:-2px}
 .ducs-leading{display:flex;align-items:center;gap:8px}
 .ducs-scrollRegion{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
