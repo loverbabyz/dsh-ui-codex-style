@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Codex-style sidebar",
+    "description": "Splits the left navigation into an icon-only rail for global entries (plugins, market, avatar) and a workspace column."
+  }
+}

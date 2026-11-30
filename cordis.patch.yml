@@ -1,0 +1,9 @@
+# Replace the stock left sidebar with the Codex-style icon rail + workspace column.
+# `ui-sidebar` is the shipped row id (dsh-web-app bundle patch). Disabling it releases
+# the `sidebar` and `shell.leading` slot declarations so this bundle can re-declare them
+# with the same child keys; every other plugin keeps registering into those keys.
+- id: ui-sidebar
+  disabled: true
+- insert:
+    - id: dsh-ui-codex-style
+      name: dsh-ui-codex-style

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Barre latérale façon Codex",
+    "description": "Scinde la navigation gauche en un rail d'icônes et une colonne d'espaces de travail : plugins, marché, avatar et autres entrées globales n'affichent que leur icône, à l'extrême gauche."
+  }
+}
